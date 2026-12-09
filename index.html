@@ -62780,6 +62780,15 @@ function hpeShowGlFallback() {
   hpeEl("gl-fallback").style.display = "block";
   const hud = hpeEl("hud");
   if (hud) hud.style.display = "none";
+  // Fallback fix (Dec 8, 2026): the move controls are absolutely positioned
+  // over #gl-wrap. When the canvas is hidden the wrap collapses to the
+  // fallback text height, so the dpad and keys-hint sat on top of the
+  // fallback copy and obscured it. They are useless without the 3D gym,
+  // so hide them with the canvas instead of leaving them floating over text.
+  const dpad = document.querySelector(".dpad");
+  if (dpad) dpad.style.display = "none";
+  const hint = document.querySelector(".keys-hint");
+  if (hint) hint.style.display = "none";
 }
 function hpeResize3D() {
   if (!hpeRenderer || !hpeCamera3) return;
